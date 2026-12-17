@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Niwia | IA que potencializa quem atende</title>
 <meta name="description" content="Niwia, empresa de IA do Grupo VGX: agentes de IA generativa e determinísticos, Smart Charger, Speech Analytics e discador preditivo para atendimento, cobrança e vendas.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-niwia.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Niwia">
@@ -52,11 +52,6 @@ h1,h2,h3{font-family:var(--display);letter-spacing:-.02em}
 .glass{background:linear-gradient(160deg,rgba(34,28,100,.62),rgba(12,10,44,.72));border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.07)}
 .glass.blur{background:rgba(16,13,56,.55);backdrop-filter:blur(12px) saturate(140%);-webkit-backdrop-filter:blur(12px) saturate(140%)}
 .glass.lift{position:relative;overflow:hidden;transform-style:preserve-3d;transition:border-color .3s}
-.glass.lift:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(123,108,255,.22),transparent 45%);opacity:0;transition:opacity .3s}
-.glass.lift:hover:after{opacity:1}
-.glass.lift:hover{border-color:rgba(123,108,255,.55)}
-.glass.lift:before{content:"";position:absolute;top:0;left:0;width:60%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.06),transparent);transform:translateX(-140%) skewX(-18deg);transition:transform .9s var(--ease);pointer-events:none}
-.glass.lift:hover:before{transform:translateX(260%) skewX(-18deg)}
 .glass.lift>*{position:relative}
 
 #progress{position:fixed;top:0;left:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--blue),var(--cyan));z-index:100}
@@ -76,7 +71,7 @@ header.small{top:8px}
 header.small nav{max-width:1000px;padding:7px 8px 7px 14px}
 nav img{height:30px;display:block}
 .navlinks{position:relative;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(4,3,20,.4);box-shadow:inset 0 0 0 1px var(--line)}
-.navlinks .pill{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:6px;background:linear-gradient(140deg,rgba(75,60,250,.55),rgba(143,134,255,.3));box-shadow:inset 0 0 0 1px rgba(123,108,255,.5);transition:left .5s var(--ease),width .5s var(--ease),opacity .3s;opacity:0}
+.navlinks .pill{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:6px;background:linear-gradient(140deg,rgba(75,60,250,.55),rgba(143,134,255,.3));box-shadow:inset 0 0 0 1px rgba(123,108,255,.5);transition:opacity .3s;opacity:0}
 .navlinks a{position:relative;z-index:1;padding:7px 14px;font-size:14px;color:var(--muted);border-radius:6px;transition:color .25s}
 .navlinks a.on,.navlinks a:hover{color:#fff}
 nav .btn{padding:10px 18px;font-size:14px}
@@ -174,7 +169,7 @@ section{padding:110px 0;position:relative}
 .mod{padding:26px}
 .mod-ico{width:48px;height:48px;border-radius:10px;display:grid;place-items:center;margin-bottom:16px;color:#d3cfff;background:linear-gradient(140deg,rgba(143,134,255,.3),rgba(75,60,250,.3));box-shadow:inset 0 0 0 1px rgba(123,108,255,.4);transition:transform .6s var(--ease)}
 .mod-ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.mod:hover .mod-ico{transform:translateZ(30px) rotate(-8deg) scale(1.1)}
+
 .mod h3{font-size:18px;margin-bottom:6px}
 .mod p{color:var(--muted);font-size:14px}
 .mod.hl{background:linear-gradient(160deg,rgba(75,60,250,.45),rgba(143,134,255,.12));border-color:rgba(123,108,255,.6)}
@@ -456,6 +451,108 @@ header nav.glass.blur{background:#241889}
 .proof-grid div>span{display:block;max-width:17em;margin:8px auto 0;font-size:15.5px;line-height:1.45;text-transform:none;letter-spacing:0;text-wrap:balance}
 .segs{margin-top:64px}
 @media(max-width:900px){.proof-grid{grid-template-columns:1fr 1fr;gap:36px 20px}.proof-grid b{font-size:clamp(28px,8vw,44px)}.proof-grid div>span{font-size:14px}.segs{margin-top:44px}}
+
+/* ---------- ajustes de 16/12: movimento sutil, assinatura completa, logo VGX ---------- */
+.btn{transition:translate .25s var(--ease),box-shadow .25s,border-color .25s,background .25s}
+.glass.lift{transition:translate .25s var(--ease),border-color .25s}
+@media(hover:hover){
+  .btn:hover{translate:0 -2px}
+  .btn-primary:hover{filter:none;box-shadow:0 0 0 3px rgba(255,255,255,.28)}
+  .lt .btn-primary:hover{box-shadow:0 0 0 3px rgba(75,60,250,.25)}
+  .glass.lift:hover{translate:0 -3px;border-color:rgba(255,255,255,.55)}
+  .lt .glass.lift:hover{border-color:#4b3cfa}
+}
+@media(prefers-reduced-motion:reduce){.btn:hover,.glass.lift:hover{translate:none}}
+.wline{width:min(100%,620px);margin:44px auto 0}
+.wline path{fill:#fff;stroke:none;stroke-dasharray:none}
+.grupo{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);white-space:nowrap}
+.foot~.vgx .grupo img{height:20px;width:auto}
+
+/* ---------- proporções no celular ---------- */
+@media(max-width:600px){
+  .wrap{padding:0 20px}
+  section{padding:56px 0}
+  header{top:8px;padding:0 12px}
+  nav,header.small nav{padding:7px 7px 7px 14px}
+  nav img{height:25px}
+  nav .btn{padding:9px 14px;font-size:13px;border-radius:8px}
+
+  .hero{padding:88px 0 52px;min-height:0}
+  .hero h1{font-size:min(11.2vw,46px)}
+  .hero p.lead{font-size:16px;line-height:1.5;margin:16px 0 22px}
+  .hero-ctas{display:grid;gap:10px}
+  .hero-ctas .btn{justify-content:center;padding:14px 18px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:20px}
+  .stat{padding:12px 4px;text-align:center}
+  .stat b{font-size:19px;line-height:1.1;white-space:nowrap}
+  .stat .un{font-size:10.5px;letter-spacing:0;margin-left:-2px}
+  .stat>span{display:block;font-size:11.5px;line-height:1.3;margin-top:5px;text-wrap:balance}
+  .hero-grid{gap:34px}
+
+  .sec-head{margin-bottom:28px}
+  .sec-head h2,.cta h2,.sc-grid h2{font-size:min(8.2vw,34px)}
+  .sec-head h2{margin-top:10px}
+  .sec-head p{font-size:15.5px;margin-top:12px}
+  .eyebrow{font-size:11px;letter-spacing:.14em}
+
+  .cards3,.mods,.steps,.squad{gap:10px}
+  .card.glass{padding:18px;grid-template-columns:34px 1fr;grid-template-rows:none;grid-row:auto;column-gap:10px}
+  .lt .card .num,.lt .card:hover .num{font-size:20px;line-height:1.3}
+  .card h3{font-size:17px;margin:0 0 6px}
+  .card p,.card .chip{grid-column:2}
+  .card p{font-size:14.5px}
+  .card .chip{margin-top:12px}
+
+  .mod.glass{padding:18px;display:grid;grid-template-columns:40px 1fr;column-gap:12px;align-content:start}
+  .mod-ico{width:40px;height:40px;margin:0;grid-row:1/3}
+  .mod-ico svg{width:20px;height:20px}
+  .mod-tag{margin:0;font-size:11.5px;line-height:1.4}
+  .mod h3{font-size:17px;line-height:1.25;margin:0}
+  .mod>:nth-child(n+4){grid-column:1/-1}
+  .mod p{margin-top:12px;font-size:14.5px}
+  .center{margin-top:26px}
+  .center .btn{width:100%;justify-content:center}
+
+  .sc-grid{gap:20px}
+  .sc-grid .sc-lead{font-size:19px;margin-bottom:14px}
+  .sc-grid p{font-size:15px}
+  .funnel-box{padding:18px 12px 14px}
+  .funnel-box .fn-note{text-align:center;font-size:12px}
+
+  .step.glass{padding:18px;text-align:left;display:grid;grid-template-columns:36px 1fr;column-gap:14px}
+  .step .n{width:36px;height:36px;font-size:14px;margin:0;grid-row:1/3}
+  .step h3{font-size:17px;margin-bottom:4px}
+  .step p{font-size:14.5px;grid-column:2}
+
+  .res{grid-template-columns:1fr 1fr;gap:10px}
+  .res .glass{padding:18px 14px}
+  .res b,.res .placar{font-size:34px}
+  .res h3{font-size:14.5px;line-height:1.25;margin:10px 0 4px}
+  .res p{font-size:13px;line-height:1.45}
+
+  .proof-grid{gap:26px 14px}
+  .proof-grid b{font-size:min(7vw,28px)}
+  .proof-grid div>span{font-size:13px;margin-top:4px}
+  .segs{margin-top:32px;gap:8px}
+  .segs span{padding:8px 12px;font-size:13px}
+
+  .squad .glass{padding:16px 18px;display:grid;grid-template-columns:26px 1fr;column-gap:8px;align-items:baseline}
+  .squad h3{font-size:16px;margin:0 0 4px}
+  .squad p{grid-column:2}
+  .wrap>.manifesto{margin-top:34px;font-size:21px;line-height:1.3}
+  .fita{margin-top:16px}
+  #squad{padding-bottom:32px}
+
+  .form-box{margin-top:24px;padding:16px}
+  form{gap:10px}
+  form input{padding:13px 14px;font-size:16px}
+  footer{padding:36px 0 28px}
+  .foot{grid-template-columns:1fr 1fr;gap:24px 16px}
+  .foot>:first-child,.foot>:nth-child(3){grid-column:1/-1}
+  .foot>:nth-child(2){order:1}.foot>:nth-child(4){order:2}.foot>:nth-child(3){order:3}
+  .wline{margin-top:28px;width:min(100%,300px)}
+  .vgx{margin-top:26px;font-size:12px;align-items:center}
+}
 </style>
 <link rel="preload" as="image" href="manual-fundo-violeta.webp">
 </head>
@@ -669,13 +766,13 @@ header nav.glass.blur{background:#241889}
 <footer data-globe="cta">
   <div class="wrap">
     <div class="foot">
-      <div><img src="logo-niwia-branca.png" alt="Niwia"><p class="sign">A nova era do atendimento.</p><p>Inteligência artificial que potencializa quem atende.</p><p style="margin-top:10px">Lê-se niu-IA.</p></div>
+      <div><p class="sign">A nova era do atendimento.</p><p>Inteligência artificial que potencializa quem atende.</p><p style="margin-top:10px">Lê-se niu-IA.</p></div>
       <div><h4>Soluções</h4><p><a href="#solucoes">Agentes de IA generativa</a><br><a href="#solucoes">Agentes determinísticos</a><br><a href="#smart-charger">Smart Charger</a><br><a href="#solucoes">Speech Analytics</a><br><a href="#solucoes">Discador preditivo</a></p></div>
       <div><h4>Contato</h4><p><a href="mailto:comercial@niwia.com.br">comercial@niwia.com.br</a><br>Seg a sex, 9h às 18h<br>Ed. Igarassu, R. Surubim, 577<br>São Paulo, SP</p></div>
       <div><h4>Redes</h4><p><a href="https://www.linkedin.com/company/niwia/" target="_blank" rel="noopener">LinkedIn</a><br><a href="https://www.instagram.com/somosniwia" target="_blank" rel="noopener">Instagram</a></p></div>
     </div>
-    <svg class="wline" viewBox="0 0 1180 230" aria-hidden="true"><path pathLength="1" d="M-30 196C150 196 290 170 340 110C366 78 380 40 380 40V120a52 52 0 0 0 104 0V40V120a52 52 0 0 0 104 0V40C588 40 610 196 780 190C960 184 1010 96 1210 34"/></svg>
-    <div class="vgx"><span>© 2026 Niwia. Todos os direitos reservados.</span><span>Uma empresa <b style="color:#fff">Grupo VGX</b></span></div>
+    <svg class="wline" viewBox="0 0 766 243" aria-hidden="true"><path d="M487.5 59.5C484.9 57.1 482.0 55.9 478.5 55.9C474.9 55.9 471.8 57.1 469.4 59.5C466.9 62.0 465.6 65.0 465.6 68.7L465.6 182.6C465.5 187.0 464.5 191.3 462.7 195.5C460.8 199.6 458.3 203.3 455.1 206.4C451.9 209.6 448.1 212.1 443.8 213.9C439.5 215.7 434.9 216.6 430.4 216.6C425.9 216.6 421.7 215.7 417.7 214.1C413.6 212.4 410.0 210.1 406.8 207.0C403.8 204.0 401.3 200.5 399.4 196.6C397.5 192.7 396.4 188.6 396.1 184.1C396.1 183.6 396.2 183.2 396.3 183.0L396.3 68.9C396.3 65.2 395.0 62.1 392.5 59.6C389.9 57.2 387.1 55.9 383.5 55.9C379.9 55.9 376.9 57.1 374.5 59.6C372.1 62.1 370.9 65.2 370.9 68.9L370.9 181.1C370.9 185.8 370.0 190.3 368.3 194.6C366.5 199.0 364.1 202.8 360.9 206.1C357.6 209.4 353.8 212.0 349.6 213.9C345.4 215.8 340.9 216.8 336.2 216.8C331.7 216.8 327.5 215.9 323.5 214.3C319.5 212.6 315.8 210.3 312.7 207.4C306.0 201.2 302.3 193.7 301.6 185.1C301.6 184.6 301.6 184.2 301.7 183.9L301.7 182.8L301.4 68.7C301.2 65.0 299.9 62.0 297.4 59.5C295.0 57.1 292.1 55.9 288.5 55.9C285.0 55.9 281.9 57.1 279.4 59.5C277.0 62.0 275.7 65.0 275.7 68.7L275.7 183.0C275.7 191.1 277.2 198.8 280.3 206.1C283.4 213.3 287.7 219.7 293.3 225.3C299.0 230.9 305.4 235.2 312.6 238.3L312.5 238.3C319.7 241.4 327.4 242.9 335.6 242.9C345.1 242.9 353.9 240.9 362.1 236.9C370.4 232.9 377.3 227.2 383.1 219.8C388.6 227.0 395.4 232.7 403.6 236.8C411.8 240.8 420.6 242.9 430.2 242.9C438.2 242.9 446.0 241.3 453.5 238.2C460.9 235.1 467.5 230.8 473.1 225.3C478.8 219.9 483.3 213.5 486.5 206.3C489.7 199.2 491.3 191.5 491.3 183.4L491.3 68.7C491.3 65.0 490.0 62.0 487.5 59.5Z"/><path d="M237.6 69.5C237.6 65.8 236.4 62.7 234.1 60.2C231.7 57.7 228.7 56.5 225.0 56.5C221.3 56.5 218.3 57.7 215.8 60.2C213.2 62.7 212.0 65.8 212.0 69.5L212.0 200.9C210.1 209.7 202.2 216.4 192.7 216.4C183.3 216.4 174.7 209.2 173.3 199.7L173.3 145.8C173.3 133.6 171.2 122.0 166.9 111.1C162.6 100.3 156.6 90.7 148.8 82.4C140.9 74.3 131.6 67.9 121.0 63.3C110.4 58.8 99.1 56.5 86.9 56.5C74.8 56.5 63.4 58.8 52.8 63.3C42.4 67.8 33.4 74.0 25.7 81.9L25.7 69.5C25.7 65.8 24.5 62.7 22.1 60.2C19.8 57.7 16.7 56.5 13.0 56.5C9.3 56.5 6.4 57.7 3.8 60.2C1.3 62.7 0.0 65.8 0.0 69.5L0.0 146.0C0.0 146.0 0.0 146.0 0.0 146.0L0.0 228.0C0.0 231.6 1.3 234.5 3.9 237.0C6.6 239.4 9.7 240.6 13.2 240.6C16.8 240.6 19.9 239.4 22.2 237.1C24.5 234.7 25.7 231.7 25.7 228.0L25.7 146.2C25.7 137.4 27.2 129.0 30.3 121.2C33.3 113.3 37.6 106.5 43.1 100.7C48.7 94.9 55.3 90.3 62.7 87.1C70.2 83.9 78.3 82.2 86.9 82.2C95.6 82.2 103.7 83.9 111.2 87.2C118.6 90.5 125.2 95.2 130.8 101.1C136.2 107.0 140.3 113.8 143.3 121.7C146.3 129.6 147.8 137.9 147.8 146.7L147.8 194.3C147.8 195.1 147.8 195.9 147.8 196.7C147.8 197.5 147.8 198.2 147.8 199.0C148.6 214.8 157.7 228.5 170.8 235.8C177.3 239.4 184.8 241.5 192.7 241.5C200.7 241.5 207.9 239.5 214.2 236.0C227.5 228.8 236.7 215.2 237.6 199.3C237.7 198.4 237.7 197.6 237.7 196.7C237.7 195.8 237.7 194.9 237.6 194.0L237.6 69.5Z"/><path d="M225.0 0.0C220.7 0.0 217.0 1.5 214.1 4.4C211.1 7.3 209.7 10.9 209.7 15.3C209.7 19.6 211.1 23.1 214.1 26.1C217.0 29.0 220.6 30.5 225.0 30.5C229.3 30.5 233.0 29.0 236.0 26.1C239.0 23.1 240.5 19.5 240.5 15.3C240.5 11.1 239.0 7.3 236.0 4.4C233.0 1.5 229.3 0.0 225.0 0.0Z"/><path d="M506.4 210.5C502.0 210.5 498.4 212.0 495.4 214.9C492.5 217.9 491.0 221.5 491.0 225.8C491.0 230.1 492.5 233.6 495.4 236.6C498.4 239.6 502.0 241.1 506.4 241.1C510.7 241.1 514.4 239.6 517.4 236.6C520.4 233.6 521.9 230.0 521.9 225.8C521.9 221.6 520.4 217.9 517.4 214.9C514.4 212.0 510.7 210.5 506.4 210.5Z"/><path d="M539.6 30.5C543.9 30.5 547.6 29.0 550.6 26.1C553.6 23.1 555.1 19.5 555.1 15.3C555.1 11.1 553.6 7.3 550.6 4.4C547.6 1.5 543.9 0.0 539.6 0.0C535.2 0.0 531.6 1.5 528.6 4.4C525.7 7.3 524.2 10.9 524.2 15.3C524.2 19.6 525.7 23.1 528.6 26.1C531.6 29.0 535.2 30.5 539.6 30.5Z"/><path d="M735.6 175.8C732.3 184.0 727.6 191.2 721.6 197.5C715.6 203.8 708.5 208.8 700.3 212.3C692.1 215.8 683.2 217.5 673.8 217.5C664.3 217.5 655.7 215.8 647.6 212.3C639.5 208.8 632.4 203.8 626.3 197.5C620.2 191.2 615.4 184.0 612.0 175.8C608.6 167.6 607.0 159.0 607.0 150.0C607.0 140.9 608.6 132.1 612.0 123.8C615.4 115.6 620.2 108.3 626.3 102.1C632.4 95.9 639.5 91.0 647.6 87.5C655.7 84.0 664.5 82.2 673.8 82.2C683.1 82.2 692.0 84.0 700.2 87.5C708.4 91.0 715.5 95.9 721.6 102.1C727.6 108.2 732.3 115.4 735.6 123.7C738.9 132.1 740.6 140.8 740.6 150.0C740.6 159.1 738.9 167.6 735.6 175.8M759.2 113.7C754.4 102.3 747.9 92.3 739.4 83.8C730.9 75.1 721.0 68.4 709.8 63.6C698.5 58.9 686.5 56.5 673.8 56.5C661.0 56.5 649.2 58.9 638.0 63.6C626.7 68.4 616.8 75.1 608.3 83.8C599.7 92.4 593.1 102.4 588.4 113.8C583.6 125.2 581.3 137.3 581.3 150.0C581.3 162.7 583.6 174.5 588.4 185.8C588.9 187.1 589.4 188.3 590.0 189.5L590.0 189.8C591.0 192.8 591.1 196.2 591.1 197.6C591.1 199.0 590.9 200.3 590.7 201.6C588.8 210.5 580.9 217.2 571.4 217.2C562.0 217.2 554.0 210.4 552.2 201.4C552.2 201.1 552.2 200.7 552.2 200.4L552.2 69.5C552.2 65.8 551.0 62.7 548.7 60.2C546.3 57.7 543.3 56.5 539.6 56.5C535.9 56.5 532.9 57.7 530.4 60.2C527.8 62.7 526.5 65.8 526.5 69.5L526.5 194.9C526.5 195.0 526.5 195.0 526.5 195.1L526.5 199.8C526.5 199.8 526.5 199.9 526.5 199.9L526.5 200.4C526.5 201.5 526.6 202.5 526.9 203.5C528.8 217.7 537.5 229.8 549.5 236.6C556.0 240.2 563.5 242.2 571.4 242.2C579.4 242.2 586.6 240.3 592.9 236.8C600.7 232.6 607.0 226.2 611.2 218.4C619.0 225.7 628.0 231.5 638.0 235.7C649.2 240.5 661.1 242.9 673.8 242.9C686.4 242.9 699.1 240.4 710.4 235.5C721.7 230.6 731.7 223.7 740.4 214.6L740.6 228.4C740.6 232.2 741.7 235.3 744.0 237.8C746.3 240.3 749.3 241.5 753.0 241.5C756.7 241.5 759.9 240.3 762.4 237.7C765.0 235.2 766.2 232.1 766.2 228.4L766.2 150.0C766.2 137.3 763.9 125.2 759.2 113.7Z"/></svg>
+    <div class="vgx"><span>© 2026 Niwia. Todos os direitos reservados.</span><span class="grupo">Uma empresa <img src="logo-vgx-branca.svg" alt="VGX" width="67" height="20"></span></div>
   </div>
 </footer>
 
@@ -742,22 +839,6 @@ $$('.wline').forEach(w=>new IntersectionObserver((es,o)=>{if(es[0].isIntersectin
 const vis=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('off',!e.isIntersecting)),{rootMargin:'100px 0px'});
 $$('main>section,.marquee,footer').forEach(el=>vis.observe(el));
 
-/* ---------- luz que segue o cursor (kit) ---------- */
-document.addEventListener('pointermove',e=>{const c=e.target.closest?.('.lift');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')},{passive:true});
-
-/* ---------- cartões que inclinam em 3D com mola (kit) ---------- */
-function inclinar(els,grau=10){if(RM)return;els.forEach(card=>{
-  let ev=null,raf=0;
-  card.addEventListener('pointermove',e=>{ev=e;if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const r=card.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width-.5,y=(ev.clientY-r.top)/r.height-.5;
-    if(G)G.to(card,{rotateY:x*grau,rotateX:-y*grau*.8,scale:1.02,duration:.35,ease:'power2.out',overwrite:'auto'});
-    else card.style.transform=`rotateY(${x*grau}deg) rotateX(${-y*grau*.8}deg) scale(1.02)`})});
-  card.addEventListener('pointerleave',()=>{if(G)G.to(card,{rotateY:0,rotateX:0,scale:1,duration:.6,ease:'back.out(1.6)',overwrite:'auto'});else card.style.transform=''});
-});}
-inclinar($$('.tilt'));
-
-/* ---------- botões que afundam ao clicar (mola) + magnéticos ---------- */
-if(!RM)$$('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.translate=`${(e.clientX-r.left-r.width/2)*.18}px ${(e.clientY-r.top-r.height/2)*.3}px`});b.addEventListener('pointerleave',()=>b.style.translate='')});
-
 /* ---------- scroll: progresso, header, pílula do menu ---------- */
 const hdr=$('#hdr'),prog=$('#progress'),nl=$('#navlinks'),pill=nl.querySelector('.pill');
 function movePill(a){if(!a){pill.style.opacity=0;return}pill.style.opacity=1;pill.style.left=a.offsetLeft+'px';pill.style.width=a.offsetWidth+'px'}
@@ -766,8 +847,8 @@ let sRaf=0;addEventListener('scroll',()=>{if(sRaf)return;sRaf=requestAnimationFr
 function onScroll(){sRaf=0;const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${y/h})`;hdr.classList.toggle('small',y>60);
   let act=null;navMap.forEach(([a,s])=>{const r=s.getBoundingClientRect();if(r.top<innerHeight*.45&&r.bottom>innerHeight*.45)act=a});
   navMap.forEach(([a])=>a.classList.toggle('on',a===act));movePill(act)}
-nl.addEventListener('pointerover',e=>{const a=e.target.closest('a');if(a)movePill(a)});
-nl.addEventListener('pointerleave',()=>movePill($('#navlinks a.on')));
+
+
 
 /* ---------- chat ---------- */
 const convos={
@@ -846,7 +927,7 @@ setTimeout(()=>select($('#tabs button.on')),1200);
 /* ---------- funil com partículas (kit, sem dependências) ---------- */
 (()=>{const host=$('#funnel'),ns='http://www.w3.org/2000/svg';
   const stages=[{label:'Carteira acionada',value:10000},{label:'Contato efetivo',value:6200},{label:'Negociação',value:3400},{label:'Acordo fechado',value:1900}];
-  const W=1000,H=260,cy=H/2+10,maxH=H-80,n=stages.length,sw=W/n,max=stages[0].value;
+  const cel=innerWidth<=600,W=cel?340:1000,H=cel?220:260,cy=H/2+10,maxH=H-(cel?96:80),n=stages.length,sw=W/n,max=stages[0].value;
   const hs=stages.map(s=>Math.max(24,s.value/max*maxH));
   const xs=[0,...hs.map((_,i)=>i*sw+sw/2),W],hh=[hs[0],...hs,hs[n-1]];
   const smooth=p=>p.map((q,i)=>{if(!i)return`M${q[0]},${q[1]}`;const a=p[i-1],mx=(a[0]+q[0])/2;return`C${mx},${a[1]} ${mx},${q[1]} ${q[0]},${q[1]}`}).join(' ');
@@ -856,8 +937,8 @@ setTimeout(()=>select($('#tabs button.on')),1200);
   s.innerHTML=`<defs><linearGradient id="fg" x1="0" x2="1"><stop offset="0" stop-color="#8f86ff" stop-opacity=".55"/><stop offset="1" stop-color="#4b3cfa" stop-opacity=".45"/></linearGradient></defs>
     <path id="fshape" d="${smooth(top)} L${bot[0].join(',')} ${botS.slice(botS.indexOf('C'))} Z" fill="url(#fg)"/>`+
     stages.map((st,i)=>{const x=i*sw+sw/2;return(i?`<line x1="${i*sw}" x2="${i*sw}" y1="${cy-maxH/2-6}" y2="${cy+maxH/2+6}" stroke="rgba(160,150,255,.25)" stroke-dasharray="2 4"/>`:'')+
-      `<text x="${x}" y="18" text-anchor="middle" fill="#a9a6d6" style="font:600 14px Inter,sans-serif">${st.label}</text>
-       <text x="${x}" y="${cy+9}" text-anchor="middle" fill="#fff" style="font:800 26px Sora,Inter,sans-serif">${st.value.toLocaleString('pt-BR')}</text>`+
+      `<text x="${x}" y="${cel?12:18}" text-anchor="middle" fill="#a9a6d6" style="font:600 ${cel?12:14}px Inter,sans-serif">${cel?st.label.split(' ').map((t,k)=>`<tspan x="${x}" dy="${k*15}">${t}</tspan>`).join(''):st.label}</text>
+       <text x="${x}" y="${cy+9}" text-anchor="middle" fill="#fff" style="font:800 ${cel?16:26}px Sora,Inter,sans-serif">${st.value.toLocaleString('pt-BR')}</text>`+
       (i?`<text x="${i*sw}" y="${H-4}" text-anchor="middle" fill="#7b6cff" style="font:700 13px Inter,sans-serif">${Math.round(st.value/stages[i-1].value*100)}%</text>`:'')}).join('');
   host.appendChild(s);
   const shape=s.querySelector('#fshape');
@@ -868,7 +949,7 @@ setTimeout(()=>select($('#tabs button.on')),1200);
     if(RM)return;
     let onScreen=true;new IntersectionObserver(es=>{onScreen=es[0].isIntersecting},{rootMargin:'80px 0px'}).observe(host);
     const ps=Array.from({length:42},()=>{const c=document.createElementNS(ns,'circle');c.setAttribute('r',1.6+Math.random()*2);c.setAttribute('fill','#fff');s.appendChild(c);
-      const p={c,x:-Math.random()*W,j:Math.random()-.5,v:1.2+Math.random()*1.4};
+      const p={c,x:-Math.random()*W,j:Math.random()-.5,v:(1.2+Math.random()*1.4)*(cel?.4:1)};
       p.reset=()=>{let i=0;while(i<n-1&&Math.random()<stages[i+1].value/stages[i].value)i++;p.stop=(i+1)*sw-8;p.x=0;p.j=Math.random()-.5};p.reset();p.x=-Math.random()*W;return p});
     (function loop(){requestAnimationFrame(loop);if(!onScreen||document.hidden)return;ps.forEach(p=>{p.x+=p.v;if(p.x>=p.stop)p.reset();const x=Math.max(0,p.x);p.c.setAttribute('cx',x);p.c.setAttribute('cy',cy+p.j*hAt(x)*.8);p.c.setAttribute('opacity',p.x<0?0:Math.min(.9,(p.stop-p.x)/40))})})();
   },{threshold:.3}).observe(host);
@@ -885,7 +966,7 @@ $('#form').addEventListener('submit',e=>{e.preventDefault();const f=e.target;let
 
 <script type="module">
 /* Globo de partículas em WebGL puro (sem Three.js): fica no fundo, muda de lugar por seção (data-globe)
-   e se desenrola no W do rodapé. Não desenha quando está escondido atrás de uma seção clara. */
+   e forma a assinatura Niwia no rodapé. Não desenha quando está escondido atrás de uma seção clara. */
 (()=>{
   const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,G=window.gsap;
   const canvas=document.getElementById('bg3d');
@@ -910,14 +991,16 @@ $('#form').addEventListener('submit',e=>{e.preventDefault();const f=e.target;let
   /* cores em luz linear */
   const cor=h=>[1,3,5].map(i=>{const c=parseInt(h.slice(i,i+2),16)/255;return c<.04045?c/12.92:((c+.055)/1.055)**2.4}),mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
   const A=cor('#c3bdff'),B=cor('#9a90ff'),P=[1,1,1],W=cor('#ece9ff');
-  /* pontos: esfera + destino no traço do W */
-  const wsvg=document.querySelector('.wline'),wpath=wsvg.querySelector('path'),L=wpath.getTotalLength(),K=420;
-  const fio=Array.from({length:K+1},(_,i)=>{const q=wpath.getPointAtLength(i/K*L);return[q.x,q.y]});
+  /* pontos: esfera + destino dentro das letras da assinatura, da esquerda para a direita */
+  const wsvg=document.querySelector('.wline'),VB=wsvg.viewBox.baseVal,x2=document.createElement('canvas').getContext('2d');
+  const letras=[...wsvg.querySelectorAll('path')].map(p=>[new Path2D(p.getAttribute('d')),p.getAttribute('fill-rule')||'nonzero']);
+  const alvos=[];for(let t=0;alvos.length<N&&t<N*60;t++){const x=Math.random()*VB.width,y=Math.random()*VB.height;if(letras.some(([p,r])=>x2.isPointInPath(p,x,y,r)))alvos.push([x,y])}
+  alvos.sort((a,b)=>a[0]-b[0]);
   const V=11,D=new Float32Array(N*V);
   for(let i=0;i<N;i++){const u=i/(N-1),y=1-u*2,r=Math.sqrt(Math.max(0,1-y*y)),th=i*2.399963,R=2.3+(Math.random()-.5)*.05;
     let c=mix(A,B,(y+1)/2);if(Math.random()<.12)c=mix(c,P,.7);if(Math.random()<.06)c=W;
-    const j=Math.min(K-1,Math.floor(u*K)),f=u*K-j,an=Math.random()*6.283,rr=Math.random()<.14?10+Math.random()*26:Math.sqrt(Math.random())*9;
-    D.set([Math.cos(th)*r*R,y*R,Math.sin(th)*r*R,...c,fio[j][0]+(fio[j+1][0]-fio[j][0])*f+Math.cos(an)*rr,fio[j][1]+(fio[j+1][1]-fio[j][1])*f+Math.sin(an)*rr,(Math.random()-.5)*24,Math.random()<.04?5.5:2.4+Math.random()*1.8,u],i*V)}
+    const q=alvos[Math.min(i,alvos.length-1)],an=Math.random()*6.283,rr=Math.random()<.08?6+Math.random()*16:0;
+    D.set([Math.cos(th)*r*R,y*R,Math.sin(th)*r*R,...c,q[0]+Math.cos(an)*rr,q[1]+Math.sin(an)*rr,(Math.random()-.5)*24,Math.random()<.04?5.5:2.4+Math.random()*1.8,u],i*V)}
   const bP=buf(D);
   /* anéis, marcações e satélites */
   const gira=([x,y,z],rx,rz)=>{const a=x*Math.cos(rz)-y*Math.sin(rz),b=x*Math.sin(rz)+y*Math.cos(rz);return[a,b*Math.cos(rx)-z*Math.sin(rx),b*Math.sin(rx)+z*Math.cos(rx)]};
@@ -931,7 +1014,7 @@ $('#form').addEventListener('submit',e=>{e.preventDefault();const f=e.target;let
   addEventListener('scroll',()=>{spin=Math.max(-.05,Math.min(.05,spin+(scrollY-lastY)*.0003));lastY=scrollY},{passive:true});
   /* nitidez cheia até 4 milhões de pixels; se a máquina não der conta, 'alivio' baixa mais um pouco */
   let alivio=1,lentos=0,vistos=0;
-  const resize=()=>{vw=innerWidth;vh=innerHeight;dpr=Math.min(devicePixelRatio||1,2,Math.sqrt(4e6/(vw*vh)))*alivio;canvas.width=vw*dpr;canvas.height=vh*dpr;gl.viewport(0,0,canvas.width,canvas.height)};
+  const resize=()=>{vw=innerWidth;vh=canvas.clientHeight||innerHeight;dpr=Math.min(devicePixelRatio||1,2,Math.sqrt(4e6/(vw*vh)))*alivio;canvas.width=vw*dpr;canvas.height=vh*dpr;gl.viewport(0,0,canvas.width,canvas.height)};
   addEventListener('resize',resize);resize();
   const opac=o=>{o=String(o);if(o!==opAtual)canvas.style.opacity=opAtual=o};
   const modes={hero:[1.6,0,1,1],side:[2.9,.7,.9,.5],left:[-2.9,-.5,.9,.45],off:[0,0,.7,0],cta:[0,0,1.25,.75]};
@@ -949,9 +1032,9 @@ $('#form').addEventListener('submit',e=>{e.preventDefault();const f=e.target;let
   if(!RM)wsvg.classList.add('dust');
   const sst=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};let O=[0,0,0],some=1,wOp='';
   function virarW(){if(RM||(!perto.has(rod)&&morph===0))return;
-    const r=wsvg.getBoundingClientRect(),falta=document.documentElement.scrollHeight-vh-scrollY,ini=r.top-vh-160,alvo=ini>=0?0:Math.min(1,-ini/Math.max(1,-ini+falta-40));
+    const r=wsvg.getBoundingClientRect(),falta=document.documentElement.scrollHeight-innerHeight-scrollY,ini=r.top-innerHeight-160,alvo=ini>=0?0:Math.min(1,-ini/Math.max(1,-ini+falta-40));
     morph+=(alvo-morph)*.09;if(Math.abs(alvo-morph)<.001)morph=alvo;
-    const k=2*cam.z/F/vh;O=[(r.left-vw/2)*k,(vh/2-r.top)*k,r.width/1180*k];some=1-sst(.02,.4,morph);
+    const k=2*cam.z/F/vh;O=[(r.left-vw/2)*k,(vh/2-r.top)*k,r.width/VB.width*k];some=1-sst(.02,.4,morph);
     const o=(sst(.86,1,morph)*.9).toFixed(3);if(o!==wOp)wsvg.style.setProperty('--w',wOp=o);
     opac(morph<.04?baseO:1)}
   const liga=(q,n,t,s,o)=>{gl.enableVertexAttribArray(q);gl.vertexAttribPointer(q,n,gl.FLOAT,false,s*4,o*4)};
