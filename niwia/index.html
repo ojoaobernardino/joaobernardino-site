@@ -441,8 +441,8 @@ header nav.glass.blur{background:#241889}
 .chat.painel.glass{padding:0 18px 20px}
 .chat.painel .scp{flex:1;min-height:0;height:auto;padding-top:14px}
 .scp .horas{height:clamp(64px,13vh,120px)}
-@media(min-width:901px) and (max-height:760px){.hero{padding:104px 0 60px;align-items:flex-start}.hero-grid{align-items:start}.chat.glass{height:clamp(466px,calc(100vh - 160px),560px)}
-.chat.call .lig-topo{margin-top:6px}.lig-topo .foto{width:54px;height:54px;font-size:21px}.lig-topo b{margin-top:10px;font-size:17px}.lig-onda{height:24px;margin-top:8px}.lig-onda i{height:22px}.chat.call .msgs{padding-top:8px}.chat.call .lig-bts{gap:10px 44px}.lig-bts em{width:42px;height:42px}.chat.call .lig-bts button{height:42px}.lig-nota{margin-top:10px}.chat.call.glass{padding-bottom:12px}}
+@media(min-width:901px) and (max-height:760px){.hero{padding:104px 0 60px;align-items:flex-start}.hero-grid{align-items:start}
+}
 /* ---------- títulos em duas linhas, números soltos, passos junto do squad ---------- */
 .sec-head h2,.cta h2{text-wrap:balance}
 .sec-head .duas{white-space:pre-line;text-wrap:wrap;white-space-collapse:preserve-breaks}
@@ -468,6 +468,47 @@ header nav.glass.blur{background:#241889}
 .grupo{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);white-space:nowrap}
 .foot~.vgx .grupo img{height:20px;width:auto}
 
+/* ---------- aparelho com proporção fixa de iPhone ---------- */
+.chat.glass{height:620px}
+.chat.call .lig-topo{margin-top:30px}
+@media(min-width:901px) and (max-height:859px){.chat.glass{zoom:.9}}
+@media(min-width:901px) and (max-height:799px){.chat.glass{zoom:.86}}
+@media(min-width:901px) and (max-height:760px){.chat.glass{zoom:0.961}}
+@media(min-width:901px) and (max-height:750px){.chat.glass{zoom:0.945}}
+@media(min-width:901px) and (max-height:740px){.chat.glass{zoom:0.929}}
+@media(min-width:901px) and (max-height:730px){.chat.glass{zoom:0.913}}
+@media(min-width:901px) and (max-height:720px){.chat.glass{zoom:0.897}}
+@media(min-width:901px) and (max-height:710px){.chat.glass{zoom:0.881}}
+@media(min-width:901px) and (max-height:700px){.chat.glass{zoom:0.865}}
+@media(min-width:901px) and (max-height:690px){.chat.glass{zoom:0.848}}
+@media(min-width:901px) and (max-height:680px){.chat.glass{zoom:0.832}}
+@media(min-width:901px) and (max-height:670px){.chat.glass{zoom:0.816}}
+@media(min-width:901px) and (max-height:660px){.chat.glass{zoom:0.800}}
+@media(min-width:901px) and (max-height:650px){.chat.glass{zoom:0.784}}
+@media(min-width:901px) and (max-height:640px){.chat.glass{zoom:0.768}}
+@media(min-width:901px) and (max-height:630px){.chat.glass{zoom:0.752}}
+@media(min-width:901px) and (max-height:620px){.chat.glass{zoom:0.735}}
+@media(min-width:901px) and (max-height:610px){.chat.glass{zoom:0.719}}
+@media(min-width:901px) and (max-height:600px){.chat.glass{zoom:0.703}}
+@media(min-width:901px) and (max-height:590px){.chat.glass{zoom:0.700}}
+@media(max-width:600px){.chat.glass{zoom:.95}}
+
+/* ---------- topo no computador: título em três linhas e números na primeira tela ---------- */
+@media(min-width:901px){.hero h1{font-size:clamp(42px,5.5vw,74px)}}
+@media(min-width:901px) and (max-height:760px){
+  .hero{padding:96px 0 32px}
+  .hero p.lead{margin:18px 0 22px}
+  .stats{margin-top:20px}
+}
+@media(min-width:901px) and (max-width:1180px){
+  .hero p.lead{font-size:17px}
+  .hero-grid{gap:40px}
+  .stats{flex-wrap:nowrap;gap:10px}
+  .stat{flex:1 1 auto;padding:11px 12px}
+  .stat b{font-size:22px;white-space:nowrap}
+  .stat .un{font-size:13px}
+  .stat>span{display:block;font-size:12px;line-height:1.35}
+}
 /* ---------- proporções no celular ---------- */
 @media(max-width:600px){
   .wrap{padding:0 20px}
