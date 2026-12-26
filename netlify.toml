@@ -88,3 +88,10 @@
   for = "/lobo-obra.svg"
   [headers.values]
     Cache-Control = "public, max-age=2592000"
+
+# prévia da landing da Niwia: feita à mão, fora do gerador, do sitemap e dos buscadores
+[[headers]]
+  for = "/niwia/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "public, max-age=300"
