@@ -19,7 +19,7 @@ def warn(m): warns.append(m)
 pages = {}
 for idx in ROOT.rglob('index.html'):
     rel = idx.parent.relative_to(ROOT)
-    if rel.parts[:1] in (('.git',), ('.cache',), ('templates',), ('node_modules',), ('niwia',)):  # niwia: prévia noindex, feita à mão, fora das regras de SEO
+    if rel.parts[:1] in (('.git',), ('.claude',), ('.cache',), ('templates',), ('node_modules',), ('niwia',)):  # niwia: prévia noindex, feita à mão, fora das regras de SEO
         continue
     url = '/' if str(rel) == '.' else '/' + str(rel).replace('\\', '/') + '/'
     pages[url] = idx.read_text(encoding='utf-8')

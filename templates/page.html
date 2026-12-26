@@ -12,9 +12,9 @@
     {% if page.type == 'post' %}<span>· {{ page.reading }} min de leitura</span>{% endif %}
   </p>
   {% if page.book %}<div class="book">
-    <div class="cv">{% set bw = thumb_wh(page.book.capa, 560) %}<img src="{{ page.book.capa|thumb(560) }}" alt="Capa do livro {{ page.book.titulo }}, de {{ page.book.autor }}" width="{{ bw[0] }}" height="{{ bw[1] }}" fetchpriority="high"></div>
+    <a class="cv" href="{{ page.book.afiliado }}" rel="sponsored noopener" data-track="livro-capa:{{ page.slug }}">{% set bw = thumb_wh(page.book.capa, 560) %}<img src="{{ page.book.capa|thumb(560) }}" alt="Capa do livro {{ page.book.titulo }}, de {{ page.book.autor }}" width="{{ bw[0] }}" height="{{ bw[1] }}" fetchpriority="high"><span>Ver no Mercado Livre</span></a>
     <div><dl><dt>Livro</dt><dd>{{ page.book.titulo }}</dd><dt>Autor</dt><dd>{{ page.book.autor }}</dd><dt>Editora</dt><dd>{{ page.book.editora }}</dd><dt>Pra quem</dt><dd>{{ page.book.pra_quem }}</dd></dl>
-      <div class="buy"><a class="btn k go" href="{{ page.book.afiliado }}" rel="sponsored noopener" data-track="livro-topo:{{ page.slug }}">Ver no Mercado Livre</a><small>Link de parceiro. Se comprar por ele, eu ganho uma comissão e você paga o mesmo.</small></div></div>
+      <div class="buy"><a class="btn k go" href="{{ page.book.afiliado }}" rel="sponsored noopener" data-track="livro-topo:{{ page.slug }}">Ver no Mercado Livre</a><small>{{ AVISO_ML }}</small></div></div>
   </div>{% endif %}
   {% if page.produto %}<div class="prod">
     <div class="ph"><img src="{{ page.produto.imagem }}" alt="{{ page.produto.alt }}" width="{{ page.prod_w }}" height="{{ page.prod_h }}" fetchpriority="high"></div>
