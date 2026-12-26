@@ -50,6 +50,9 @@ MENU_ORDER = ['zero-noia', 'livros', 'indicacoes', 'vendas', 'growth', 'lideranc
 STATIC_REDIRECTS = [('/img/joao.webp', '/img/joao-bernardino.webp'), ('/blog/parceiros/', '/linktree/'), ('/blog/parceiros', '/linktree/'), ('/menu/', '/sobre/'), ('/menu', '/sobre/')]
 SHORT_TITLES = {'Alcançando Excelência em Vendas: SPIN Selling': 'SPIN Selling', 'Legado: 15 Lições sobre Liderança': 'Legado'}
 PERSON_ID = SITE['url'] + '/#pessoa'
+# termos do programa de afiliados do Mercado Livre (lidos em 25/12/2026): 1.8 o botão tem que dizer que leva pro Mercado Livre;
+# 5.1 o link tem que estar identificado como publicidade; 5.3 é proibido comparar o produto do link com qualquer outro.
+AVISO_ML = 'Publicidade: link de parceiro. Se comprar por ele, eu ganho uma comissão e você paga o mesmo.'
 MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez']
 INCLUDE_DRAFTS = '--drafts' in sys.argv
 
@@ -85,9 +88,11 @@ def asset_v(path):
 env.filters['thumb'] = thumb
 env.globals['thumb_wh'] = thumb_wh
 env.globals['asset_v'] = asset_v
+env.globals['AVISO_ML'] = AVISO_ML
 def mini(css): return re.sub(r'\s*\n\s*', '', re.sub(r'/\*.*?\*/', '', css, flags=re.S))
 CSS = mini((ROOT / 'css' / 'site.css').read_text(encoding='utf-8'))
 CSS_LP = mini((ROOT / 'css' / 'lp.css').read_text(encoding='utf-8'))
+CSS_LIVRO = mini((ROOT / 'css' / 'livro.css').read_text(encoding='utf-8'))  # só nas resenhas e nas listas de livros
 md = MarkdownIt('commonmark', {'html': True, 'typographer': False}).enable('table').enable('strikethrough')
 
 
@@ -139,6 +144,7 @@ def parse(path):
 
 
 PENDING = []
+LIVROS = {}  # slug -> resenha; as listas (`lista:` no frontmatter) puxam daqui capa, autor e link
 
 
 def extract_faq(body):
@@ -203,10 +209,17 @@ def render_md(body, page):
     out = out.replace('<table>', '<div class="tbl"><table>').replace('</table>', '</table></div>')
     if page.get('book'):
         bk = page['book']; short = page['short_title']
+        cw, ch = thumb_wh(bk['capa'], 320)
+        meio = (f'<div class="midbuy"><a class="cv" href="{bk["afiliado"]}" rel="sponsored noopener" tabindex="-1" aria-hidden="true" data-track="livro-meio-capa:{page["slug"]}"><img src="{thumb(bk["capa"], 320)}" alt="" width="{cw}" height="{ch}" loading="lazy" decoding="async"></a>'
+                f'<div><b>{html.escape(short)}</b><span>{html.escape(bk["autor"])}</span><a class="btn k go" href="{bk["afiliado"]}" rel="sponsored noopener" data-track="livro-meio:{page["slug"]}">Ver no Mercado Livre</a><small>{AVISO_ML}</small></div></div>\n')
+        # logo depois de "A ideia central": quem já entendeu a tese não precisa rolar até o fim pra achar o livro
+        out = re.sub(r'(<h2 id="a-ideia-central">.*?)(?=<h2 )', lambda m: m.group(1) + meio, out, count=1, flags=re.S)
         buy = (f'<div class="next" style="margin:24px 0 32px"><span class="k">Onde comprar</span><h3>{html.escape(short)}, edição {html.escape(str(bk.get("editora","")))}</h3>'
-               f'<p>{html.escape(bk.get("pra_quem",""))}: este é o livro.</p><a class="btn w go" href="{bk["afiliado"]}" rel="sponsored noopener" data-track="livro-fim:{page["slug"]}">Comprar o livro</a>'
-               '<small>Link de parceiro: eu ganho uma comissão e você paga o mesmo.</small></div>\n')
+               f'<p>{html.escape(bk.get("pra_quem",""))}: este é o livro.</p><a class="btn w go" href="{bk["afiliado"]}" rel="sponsored noopener" data-track="livro-fim:{page["slug"]}">Comprar no Mercado Livre</a>'
+               f'<small>{AVISO_ML}</small></div>\n')
         out = out.replace('<h2 id="perguntas-frequentes">', buy + '<h2 id="perguntas-frequentes">', 1)
+    if page.get('lista'):
+        out = re.sub(r'<p>\[\[livro:([a-z0-9-]+)\]\]</p>', lambda m: card_lista(LIVROS[m.group(1)], page), out)
     if page.get('vitrine'):
         v = vitrine(page)
         if '<p>[[vitrine]]</p>' in out:
@@ -239,6 +252,14 @@ def collapse(out):
 
 def brl(v):
     v = float(v); return ('R$ ' + f'{v:,.2f}'.replace(',', 'X').replace('.', ',').replace('X', '.')).replace(',00', '')
+
+
+def card_lista(b, page):
+    """Livro dentro de uma lista: capa e botão pro Mercado Livre, e o caminho pro resumo completo."""
+    bk = b['book']; w, h = thumb_wh(bk['capa'], 320); t = f'{page["slug"]}:{b["slug"]}'
+    return (f'<div class="midbuy lst"><a class="cv" href="{bk["afiliado"]}" rel="sponsored noopener" tabindex="-1" aria-hidden="true" data-track="lista-capa:{t}"><img src="{thumb(bk["capa"], 320)}" alt="" width="{w}" height="{h}" loading="lazy" decoding="async"></a>'
+            f'<div><b>{html.escape(b["short_title"])}</b><span>{html.escape(bk["autor"])} · {html.escape(str(bk.get("editora", "")))}</span><span>Pra quem: {html.escape(bk["pra_quem"])}</span>'
+            f'<div class="bts"><a class="btn k go" href="{bk["afiliado"]}" rel="sponsored noopener" data-track="lista:{t}">Ver no Mercado Livre</a><a class="res" href="{b["url"]}">Ler o resumo</a></div></div></div>')
 
 
 def vitrine(page):
@@ -326,7 +347,10 @@ def jsonld(page):
                       'datePublished': str(page['date']), 'dateModified': str(page['updated']), 'inLanguage': 'pt-BR',
                       'mainEntityOfPage': SITE['url'] + page['url'], 'image': SITE['url'] + page['og_image'], 'about': {'@id': SITE['url'] + page['url'] + '#produto'},
                       'author': {'@id': PERSON_ID}, 'publisher': {'@id': PERSON_ID}, 'keywords': ', '.join(page.get('tags') or []), 'wordCount': page['words']})
-    elif t == 'post':
+    elif t == 'post' and not page.get('book'):
+        if page.get('lista'):
+            graph.append({'@type': 'ItemList', '@id': SITE['url'] + page['url'] + '#lista', 'name': page['title'], 'itemListElement': [
+                {'@type': 'ListItem', 'position': i + 1, 'name': LIVROS[x]['book']['titulo'], 'url': SITE['url'] + LIVROS[x]['url']} for i, x in enumerate(page['lista'])]})
         graph.append({'@type': 'BlogPosting', '@id': SITE['url'] + page['url'] + '#artigo', 'headline': page['title'], 'description': page['description'],
                       'datePublished': str(page['date']), 'dateModified': str(page['updated']), 'inLanguage': 'pt-BR',
                       'mainEntityOfPage': SITE['url'] + page['url'], 'image': SITE['url'] + page['og_image'],
@@ -549,6 +573,13 @@ def main():
     for h in hubs_by_folder.values():
         if h.get('template') == 'livros' and isinstance(h.get('estantes'), dict):
             kids = {c['slug']: c for c in h['all_posts'] if c.get('book')}
+            LIVROS.update(kids)
+            h['listas'] = [c for c in h['all_posts'] if c.get('lista')]
+            h['total'] = len(kids)  # a contagem do índice é de livros, não de listas
+            for l in h['listas']:
+                for x in l['lista']:
+                    if x not in kids: raise SystemExit(f"{l['src']}: livro inexistente na lista: {x}")
+                    kids[x].setdefault('nas_listas', []).append(l)
             listed = set()
             h['shelves'] = []
             for name, slugs in h['estantes'].items():
@@ -575,7 +606,7 @@ def main():
         same = [c for c in posts if c['parent'] is p['parent'] and c is not p]
         same.sort(key=lambda c: len(set(c.get('tags') or []) & set(p.get('tags') or [])), reverse=True)
         other = newest([c for c in posts if c['parent'] is not p['parent']])
-        p['related'] = (same[:2] + other[:1])[:3]
+        p['related'] = [c for c in same if c.get('lista')] if p.get('lista') else (same[:2] + other[:1])[:3]
 
     blog_hubs = [h for h in hubs_by_folder.values() if h['section'] == 'blog' and h['folder'] == 'blog']
     blog_hubs.sort(key=lambda h: MENU_ORDER.index(h['slug']) if h['slug'] in MENU_ORDER else 99)
@@ -603,7 +634,7 @@ def main():
             tpl = f"hub_{p['template']}.html"
         else:
             tpl = {'post': 'post.html', 'hub': 'hub.html', 'page': 'page.html', 'blog': 'blog.html'}.get(p['type']) or f"lp_{p['template']}.html"
-        css = CSS + (CSS_LP if p['type'] == 'lp' else '')
+        css = CSS + (CSS_LP if p['type'] == 'lp' else '') + (CSS_LIVRO if p.get('book') or p.get('lista') else '')
         out = ROOT / p['url'].strip('/') / 'index.html'
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(env.get_template(tpl).render(page=p, site=SITE, css=css), encoding='utf-8')

@@ -9,6 +9,8 @@
   {% include "_tabs.html" %}
 </div></section>
 <section class="ix-body"><div class="wrap">
+  {% if page.listas %}<h2 class="sec-h">Listas por assunto</h2>
+  <div class="pgrid" style="margin-bottom:48px">{% for c in page.listas %}{% include "_pcard.html" %}{% endfor %}</div>{% endif %}
   {% for g in page.shelves %}
   <div class="rowh"><p class="sec-h">{{ g.name }} <small>{{ g.books|length }}</small></p><div class="arrows"><button type="button" class="arr" data-dir="-1" aria-label="Voltar">‹</button><button type="button" class="arr" data-dir="1" aria-label="Avançar">›</button></div></div>
   <div class="shelf rail">{% for c in g.books %}<a class="bk" href="{{ c.url }}"><span class="cv">{% set tw = thumb_wh(c.book.capa) %}<img src="{{ c.book.capa|thumb }}" alt="Capa do livro {{ c.book.titulo }}" width="{{ tw[0] }}" height="{{ tw[1] }}" loading="lazy" decoding="async"></span><span class="t"><b>{{ c.short_title }}</b><span>{{ c.book.autor }}</span></span><span class="go">Ler a resenha</span></a>{% endfor %}</div>
