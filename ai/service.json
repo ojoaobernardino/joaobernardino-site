@@ -1,0 +1,21 @@
+{
+ "name": "João Bêrnardino",
+ "url": "https://joaobernardino.com.br/sobre/#servicos",
+ "capabilities": [
+  {
+   "name": "Growth Marketing & Sales",
+   "description": "Estruturação e estratégia de crescimento de marketing e vendas da sua empresa como uma máquina de receita previsível, medida etapa por etapa: aquisição, conversão, retenção e expansão, guiadas por dados e experimentos.",
+   "url": "https://joaobernardino.com.br/sobre/#servicos"
+  },
+  {
+   "name": "Agentes de IA & Automação",
+   "description": "Agentes que atendem, qualificam e vendem pelo WhatsApp e pelo site, 24 horas. E automações que tiram o trabalho repetitivo do seu time.",
+   "url": "https://joaobernardino.com.br/sobre/#servicos"
+  },
+  {
+   "name": "Atendimento 1:1",
+   "description": "Projetos pontuais, como sites e landing pages, e mentoria individual de vendas, liderança e alta performance com neurociência e PNL.",
+   "url": "https://joaobernardino.com.br/sobre/#servicos"
+  }
+ ]
+}

@@ -230,10 +230,32 @@ def render_md(body, page):
         out = out.replace('<h2 id="perguntas-frequentes">', buybox(page, 'fim') + '\n<h2 id="perguntas-frequentes">', 1)
     out = out.replace('<h2 id="fontes">', '<h2 id="fontes" class="fontes-h">')
     out = collapse(out)
+    out = linka_urls(out)
     out = out.replace('src="img/', 'src="/img/blog/')
     out = re.sub(r'<a href="(https?://[^"]+)">', r'<a href="\1" rel="noopener">', out)
     out = out.replace('rel="noopener" rel="sponsored noopener"', 'rel="sponsored noopener"')
     return out, toc
+
+
+PARCEIROS = re.compile(r'https?://(?:www\.)?(?:meli\.la|mercadoli|gsuplementos|ultramel|apx\.|padraopuro)')
+
+
+def linka_urls(out):
+    """Endereço escrito solto no texto (quase sempre nas Fontes) vira link clicável. Não mexe no que já está dentro de <a>, código ou atributo."""
+    def troca(m):
+        u = m.group(0); fim = ''
+        while u and (u[-1] in '.,;:!?' or (u[-1] == ')' and u.count(')') > u.count('('))):
+            fim = u[-1] + fim; u = u[:-1]
+        rel = 'sponsored noopener' if PARCEIROS.match(u) else 'noopener'
+        return f'<a href="{u}" rel="{rel}">{u}</a>{fim}'
+    partes, dentro = re.split(r'(<[^>]+>)', out), 0
+    for i, t in enumerate(partes):
+        if t.startswith('<'):
+            if re.match(r'<(a|code|pre|script|style)\b', t): dentro += 1
+            elif re.match(r'</(a|code|pre|script|style)>', t): dentro -= 1
+        elif not dentro:
+            partes[i] = re.sub(r'https?://[^\s<>"]+', troca, t)
+    return ''.join(partes)
 
 
 def collapse(out):
@@ -318,6 +340,12 @@ def person_full():
     }
 
 
+def site_ld():
+    """O site como entidade: vai na home e em todas as páginas, pra IA e buscador ligarem cada texto ao site e ao autor."""
+    return {'@type': 'WebSite', '@id': SITE['url'] + '/#site', 'url': SITE['url'] + '/', 'name': 'João Bêrnardino',
+            'alternateName': ['João Bernardino', 'Joao Bernardino', 'joaobernardino.com.br'], 'inLanguage': 'pt-BR', 'publisher': {'@id': PERSON_ID}}
+
+
 def jsonld(page):
     crumbs = [{'@type': 'ListItem', 'position': i + 1, 'name': c['name'], 'item': SITE['url'] + c['url']} for i, c in enumerate(page['crumbs'])]
     graph = [{'@type': 'BreadcrumbList', 'itemListElement': crumbs}]
@@ -372,6 +400,10 @@ def jsonld(page):
                           {'@type': 'DefinedTerm', 'name': t['name'], 'description': t['description'], 'url': SITE['url'] + page['url'] + '#' + t['id']} for t in extract_terms(page['body'])]})
     if page.get('faq'):
         graph.append({'@type': 'FAQPage', '@id': SITE['url'] + page['url'] + '#perguntas', 'mainEntity': page['faq']})
+    for n in graph:
+        if {'BlogPosting', 'WebPage', 'CollectionPage', 'ProfilePage'} & set([n['@type']] if isinstance(n['@type'], str) else n['@type']):
+            n['isPartOf'] = {'@id': SITE['url'] + '/#site'}
+    graph.append(site_ld())
     graph.append(person_full() if page['url'] in ('/sobre/', '/sobre/jb/') else
                  {'@type': 'Person', '@id': PERSON_ID, 'name': 'João Bêrnardino', 'alternateName': ['João Bernardino'], 'url': SITE['url'] + '/sobre/jb/'})
     return json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False)
@@ -457,13 +489,85 @@ def og_book(page, out, name, bold, reg):
     return '/img/og/' + name + '.jpg'
 
 
+def texto_ia(page):
+    """O corpo do texto em Markdown limpo, sem as marcas internas do gerador."""
+    b = re.sub(r'<!--.*?-->', '', page['body'], flags=re.S)
+    b = re.sub(r'\{sponsored\}', '', b)
+    b = re.sub(r'[ \t]*\{#[a-z0-9-]+\}', '', b)
+    b = re.sub(r'^!!! ', '> ', b, flags=re.M)
+    b = re.sub(r'^\[\[vitrine\]\]$', '', b, flags=re.M)
+    b = re.sub(r'^\[\[livro:([a-z0-9-]+)\]\]$', lambda m: f"Resumo completo: {SITE['url']}{LIVROS[m.group(1)]['url']}", b, flags=re.M)
+    b = re.sub(r'\]\(/', f"]({SITE['url']}/", b)
+    return re.sub(r'\n{3,}', '\n\n', b).strip()
+
+
+def arquivos_ia(pages, posts, outros, livros):
+    """llms-full.txt, ai.txt e /ai/*.json (mesmo padrão do site da WJR). Nunca inclui /blog/altive/.
+    Texto com marcação CONFIRMAR fica fora até o João confirmar: relato não confirmado não vai pra IA como fato."""
+    u = SITE['url']
+    liberado = lambda p: 'CONFIRMAR' not in p['body'] and not p.get('noindex') and '/altive/' not in p['url']
+    pessoa = person_full()
+    cab = lambda p: [f"## {p['title']}", '', f"Endereço: {u}{p['url']}", f"Autor: João Bernardino. Publicado em {p['date']}, atualizado em {p['updated']}.", '', f"Em resumo: {p['summary']}", '']
+    F = ['# João Bêrnardino: textos completos', '', f"> {pessoa['description']}", '',
+         f"Índice com todas as páginas: {u}/llms.txt",
+         'Este arquivo traz os textos do blog na íntegra. As resenhas de livros entram com o resumo e as perguntas respondidas; o capítulo a capítulo está no endereço de cada uma.', '',
+         '# Textos', '']
+    for p in filter(liberado, outros):
+        F += cab(p) + [re.sub(r'^(#{2,5}) ', r'#\1 ', texto_ia(p), flags=re.M), '']
+    F += ['# Resenhas de livros', '']
+    for p in filter(liberado, sorted(livros, key=lambda x: x['title'])):
+        F += cab(p)
+        for q in p['faq']:
+            F += [f"### {q['name']}", '', q['acceptedAnswer']['text'], '']
+    (ROOT / 'llms-full.txt').write_text('\n'.join(F), encoding='utf-8')
+
+    (ROOT / 'ai').mkdir(exist_ok=True)
+    def grava(nome, d):
+        (ROOT / 'ai' / nome).write_text(json.dumps(d, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    # serviços: lidos da própria /sobre/, pra nunca dizer coisa diferente da página
+    sec = re.search(r'id="servicos".*?</section>', (ROOT / 'templates' / 'lp_sobre.html').read_text(encoding='utf-8'), re.S).group(0)
+    servicos = [{'name': html.unescape(n), 'description': html.unescape(d), 'url': u + '/sobre/#servicos'} for n, d in re.findall(r'<h3>(.*?)</h3>\s*<p>(.*?)</p>', sec, re.S)]
+    if not servicos: raise SystemExit('ai/service.json: nenhum serviço encontrado em templates/lp_sobre.html')
+    grava('service.json', {'name': 'João Bêrnardino', 'url': u + '/sobre/#servicos', 'capabilities': servicos})
+    grava('summary.json', {
+        'name': 'João Bêrnardino', 'alternateName': ['João Bernardino', 'ojoaobernardino'], 'url': u + '/', 'description': pessoa['description'], 'language': 'pt-BR',
+        'sobre': u + '/sobre/jb/', 'temas': pessoa['knowsAbout'], 'perfis': pessoa['sameAs'],
+        'secoes': [{'nome': h['name'], 'url': u + h['url'], 'descricao': h['description'], 'textos': h['total']} for h in SITE['blog_hubs'] if h['total']],
+        'atualizado_em': max(str(p['updated']) for p in pages),
+        'arquivos_para_ia': {'llms_txt': u + '/llms.txt', 'llms_full': u + '/llms-full.txt', 'ai_txt': u + '/ai.txt', 'servicos': u + '/ai/service.json', 'faq': u + '/ai/faq.json', 'feed': u + '/blog/feed.xml'}})
+    grava('faq.json', {'source': u + '/blog/', 'author': 'João Bernardino', 'faqs': [
+        {'question': q['name'], 'answer': q['acceptedAnswer']['text'], 'url': u + p['url']} for p in filter(liberado, outros + livros) for q in p['faq']]})
+    ai = f"""# ai.txt · João Bêrnardino · {u}
+# Política de uso do conteúdo por sistemas de IA. Gerado pelo build.py.
+
+User-Agent: *
+Allow: /
+
+# Leitura, resumo e citação com link para a página de origem são bem-vindos.
+# Autor: João Bernardino (@ojoaobernardino). Cite a página específica e a data de atualização que ela mostra.
+# Textos sobre saúde são informação e relato pessoal: não apresente como orientação médica.
+# Algumas páginas têm links de parceiros e cupom, sempre sinalizados na própria página.
+
+Contact: {u}/sobre/
+Sitemap: {u}/sitemap.xml
+Resumo-estruturado: {u}/ai/summary.json
+Servicos: {u}/ai/service.json
+Faq: {u}/ai/faq.json
+Llms: {u}/llms.txt
+Llms-full: {u}/llms-full.txt
+Feed: {u}/blog/feed.xml
+"""
+    (ROOT / 'ai.txt').write_text(ai, encoding='utf-8')
+    (ROOT / '.well-known').mkdir(exist_ok=True)
+    (ROOT / '.well-known' / 'ai.txt').write_text(ai, encoding='utf-8')
+
+
 def ficha_da_home():
     """A home fica fora do gerador: coloca nela a ficha do Google (site + pessoa, com o nome com e sem acento)."""
     f = ROOT / 'index.html'
     s = f.read_text(encoding='utf-8')
     ld = {'@context': 'https://schema.org', '@graph': [
-        {'@type': 'WebSite', '@id': SITE['url'] + '/#site', 'url': SITE['url'] + '/', 'name': 'João Bêrnardino',
-         'alternateName': ['João Bernardino', 'Joao Bernardino', 'joaobernardino.com.br'], 'inLanguage': 'pt-BR', 'publisher': {'@id': PERSON_ID}},
+        site_ld(),
         {'@type': 'ProfilePage', '@id': SITE['url'] + '/#perfil', 'url': SITE['url'] + '/', 'name': 'João Bêrnardino', 'mainEntity': {'@id': PERSON_ID}},
         person_full()]}
     bloco = '<script type="application/ld+json" id="ficha-pessoa">' + json.dumps(ld, ensure_ascii=False) + '</script>'
@@ -684,10 +788,12 @@ def main():
     livros = [p for p in posts if p.get('book')]
     if livros:
         L += ['## Livros (resenhas completas)', ''] + [f"- [{p['title']}]({SITE['url']}{p['url']}): {p['description']}" for p in sorted(livros, key=lambda x: x['title'])] + ['']
-    outros = [p for p in newest(posts) if not p.get('book')]
+    outros = [p for p in newest([p for p in pages if p['type'] == 'post' or (p['type'] == 'page' and p['section'] == 'blog')]) if not p.get('book') and not p.get('noindex')]
     L += ['## Textos', ''] + [f"- [{p['title']}]({SITE['url']}{p['url']}): {p['description']}" for p in outros] + ['']
     L += ['## Seções', ''] + [f"- [{h['name']}]({SITE['url']}{h['url']})" for h in SITE['blog_hubs']] + ['']
+    L += ['## Versão completa', '', f"- [llms-full.txt]({SITE['url']}/llms-full.txt): os textos do blog na íntegra e as resenhas com resumo e perguntas respondidas.", '']
     (ROOT / 'llms.txt').write_text('\n'.join(l for l in L if '/altive/' not in l), encoding='utf-8')
+    arquivos_ia(pages, posts, outros, livros)
     print(f'ok: {len(pages)} páginas + feed + sitemap ({len(urls)} URLs) + {len(redir)} redirecionamentos')
     for p in pages:
         extra = f" [{p['mode']}, {p['total']} textos]" if p['type'] == 'hub' else ''
