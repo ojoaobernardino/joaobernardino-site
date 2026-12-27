@@ -1,0 +1,83 @@
+{
+ "name": "João Bêrnardino",
+ "alternateName": [
+  "João Bernardino",
+  "ojoaobernardino"
+ ],
+ "url": "https://joaobernardino.com.br/",
+ "description": "Empreendedor, criador de conteúdo, atleta e Growth Marketing & Sales. Engenheiro de Produção pela Universidade Presbiteriana Mackenzie, pós-graduado em Neurociências e Comportamento pela PUCRS e Master Trainer em PNL pela Sociedade Brasileira de Programação Neurolinguística.",
+ "language": "pt-BR",
+ "sobre": "https://joaobernardino.com.br/sobre/jb/",
+ "temas": [
+  "Growth marketing",
+  "Treinamento híbrido",
+  "Vendas B2B",
+  "Inside sales",
+  "Liderança comercial",
+  "Agentes de IA",
+  "Programação Neurolinguística",
+  "Neurociência do hábito"
+ ],
+ "perfis": [
+  "https://www.instagram.com/ojoaobernardino",
+  "https://www.youtube.com/@ojoaobernardino",
+  "https://www.tiktok.com/@ojoaobernardino",
+  "https://www.linkedin.com/in/ojoaobernardino/",
+  "https://strava.app.link/dRHfi2AGt1b",
+  "https://www.threads.com/@ojoaobernardino",
+  "https://joaobernardino.substack.com"
+ ],
+ "secoes": [
+  {
+   "nome": "Zero Nóia",
+   "url": "https://joaobernardino.com.br/blog/zero-noia/",
+   "descricao": "Textos de João Bernardino sobre parar de fumar cigarro, vape e maconha: abstinência dia a dia e o que acontece no corpo, com fonte e sem sermão.",
+   "textos": 17
+  },
+  {
+   "nome": "Livros",
+   "url": "https://joaobernardino.com.br/blog/livros/",
+   "descricao": "Resumos e resenhas de livros de vendas, mente e liderança por João Bernardino: capítulo por capítulo, o que ele aplicou e pra quem cada um serve.",
+   "textos": 295
+  },
+  {
+   "nome": "Indicações",
+   "url": "https://joaobernardino.com.br/blog/indicacoes/",
+   "descricao": "Os produtos, serviços e livros que João Bernardino usa e indica: banheira de gelo, contabilidade, a estante de livros e as marcas com cupom JB.",
+   "textos": 83
+  },
+  {
+   "nome": "Vendas",
+   "url": "https://joaobernardino.com.br/blog/vendas/",
+   "descricao": "Vendas B2B em primeira pessoa: Heineken, Stone/Pagar.me, Closecare, Pessoalize e Koin. João Bernardino conta o que funcionou, com número, e a regra.",
+   "textos": 2
+  },
+  {
+   "nome": "Growth",
+   "url": "https://joaobernardino.com.br/blog/growth/",
+   "descricao": "Growth marketing em primeira pessoa: aquisição, conversão, retenção e receita. João Bernardino escreve sobre o que liga o marketing ao time de vendas.",
+   "textos": 1
+  },
+  {
+   "nome": "Liderança",
+   "url": "https://joaobernardino.com.br/blog/lideranca/",
+   "descricao": "Liderança comercial em primeira pessoa: turnover, rotina, PDI, meta e sucessão. João Bernardino liderou times de inside sales e estudou gente antes de perder.",
+   "textos": 1
+  },
+  {
+   "nome": "Neurociência",
+   "url": "https://joaobernardino.com.br/blog/neurociencia/",
+   "descricao": "O que a neurociência explica sobre vender, liderar e criar hábito, por João Bernardino: vendedor enterprise que foi estudar o cérebro depois de vender.",
+   "textos": 1
+  }
+ ],
+ "atualizado_em": "2026-12-25",
+ "arquivos_para_ia": {
+  "llms_txt": "https://joaobernardino.com.br/llms.txt",
+  "llms_full": "https://joaobernardino.com.br/llms-full.txt",
+  "ai_txt": "https://joaobernardino.com.br/ai.txt",
+  "servicos": "https://joaobernardino.com.br/ai/service.json",
+  "faq": "https://joaobernardino.com.br/ai/faq.json",
+  "feed": "https://joaobernardino.com.br/blog/feed.xml"
+ }
+}

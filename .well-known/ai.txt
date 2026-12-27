@@ -1,0 +1,19 @@
+# ai.txt · João Bêrnardino · https://joaobernardino.com.br
+# Política de uso do conteúdo por sistemas de IA. Gerado pelo build.py.
+
+User-Agent: *
+Allow: /
+
+# Leitura, resumo e citação com link para a página de origem são bem-vindos.
+# Autor: João Bernardino (@ojoaobernardino). Cite a página específica e a data de atualização que ela mostra.
+# Textos sobre saúde são informação e relato pessoal: não apresente como orientação médica.
+# Algumas páginas têm links de parceiros e cupom, sempre sinalizados na própria página.
+
+Contact: https://joaobernardino.com.br/sobre/
+Sitemap: https://joaobernardino.com.br/sitemap.xml
+Resumo-estruturado: https://joaobernardino.com.br/ai/summary.json
+Servicos: https://joaobernardino.com.br/ai/service.json
+Faq: https://joaobernardino.com.br/ai/faq.json
+Llms: https://joaobernardino.com.br/llms.txt
+Llms-full: https://joaobernardino.com.br/llms-full.txt
+Feed: https://joaobernardino.com.br/blog/feed.xml

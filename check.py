@@ -86,6 +86,7 @@ for url, s in public.items():
     for a in re.findall(r'<a [^>]*href="https?://(?:www\.)?(?:meli\.la|mercadolivre|gsuplementos|ultramel|apx|padraopuro)[^"]*"[^>]*>', s):
         if 'sponsored' not in a and url != '/linktree/': err(f'{url}: link de parceiro sem rel=sponsored')
         if url.startswith('/blog/zero-noia/'): err(f'{url}: afiliado dentro do Zero Nóia')
+    if not own and re.search(r'https?://', visible(re.sub(r'<a\b.*?</a>', '', s[s.find('<body'):], flags=re.S))): err(f'{url}: endereço solto no texto, sem link')
     for f in re.findall(r'<form [^>]*>', s):
         if 'data-netlify="true"' not in f: err(f'{url}: formulário sem data-netlify')
     if 'target="_blank"' in s: warn(f'{url}: target=_blank (evitar no navegador do Instagram)')
@@ -115,7 +116,12 @@ for url, s in private.items():
     if 'noindex' not in s: err(f'{url}: página privada sem noindex')
     for bad in ('rel="canonical"', 'og:', 'application/ld+json', 'googletagmanager', 'name="description"'):
         if bad in s: err(f'{url}: página privada com "{bad}"')
-for f in ('sitemap.xml', 'llms.txt', 'robots.txt', 'blog/feed.xml'):
+IA = ('llms-full.txt', 'ai.txt', '.well-known/ai.txt', 'ai/summary.json', 'ai/service.json', 'ai/faq.json')
+for f in IA:
+    if not (ROOT / f).exists(): err(f'falta {f} (arquivo pras IAs, gerado pelo build.py)')
+    elif f.endswith('.json'): json.loads((ROOT / f).read_text(encoding='utf-8'))
+if 'CONFIRMAR' in (ROOT / 'llms-full.txt').read_text(encoding='utf-8'): err('llms-full.txt com marcação CONFIRMAR')
+for f in ('sitemap.xml', 'llms.txt', 'robots.txt', 'blog/feed.xml') + IA:
     p = ROOT / f
     if p.exists() and '/altive' in p.read_text(encoding='utf-8'): err(f'{f} menciona a seção privada')
 
